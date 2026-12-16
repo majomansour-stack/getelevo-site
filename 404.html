@@ -1,54 +1,144 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Elevo</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#F6F1E8;--card:#FFFDF8;--ink:#1F3A5F;--muted:#7A5E28;--navy:#1F3A5F;--gold:#C9A227;--dark-gold:#7A5E28;--line:rgba(31,58,95,.14)}
-@media (prefers-color-scheme:dark){:root{--bg:#1F3A5F;--card:#16283F;--ink:#F6F1E8;--muted:#C9A227;--line:rgba(201,162,39,.35)}}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;display:flex;flex-direction:column}
-header{background:var(--navy);color:#fff;padding:28px 24px;border-bottom:4px solid var(--gold)}header .brand{font-family:'Playfair Display',serif;font-size:24px;font-weight:600;color:#fff;text-decoration:none}
-main{flex:1;display:flex;align-items:flex-start;justify-content:center;padding:32px 20px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:20px;max-width:440px;width:100%;padding:32px 28px;text-align:center}
-.check{width:56px;height:56px;border-radius:50%;background:var(--gold);color:var(--navy);display:flex;align-items:center;justify-content:center;margin:0 auto 18px;font-size:28px;font-weight:600}
-h1{font-family:'Playfair Display',serif;font-weight:500;font-size:30px;margin:0 0 10px;color:var(--ink)}p{color:var(--muted);line-height:1.55;margin:0 0 14px;font-size:16px}
-footer{text-align:center;color:var(--muted);font-size:13px;padding:20px}a{color:var(--dark-gold)}
-@media (prefers-color-scheme:dark){a{color:var(--gold)}}
-[hidden]{display:none!important}
-</style>
-<script>
-(function(){
-  var search=location.search||'';
-  var hash=location.hash||'';
-  var hashBody=hash.length>1?hash.slice(1):'';
-  var q=new URLSearchParams(search.charAt(0)==='?'?search.slice(1):search);
-  var h=new URLSearchParams(hashBody);
-  function get(name){return q.has(name)?q.get(name):(h.has(name)?h.get(name):null);}
-  function has(name){return q.has(name)||h.has(name);}
-  var type=get('type')||'';
-  var forward=has('code')||has('access_token')||has('error')||has('error_code')||has('error_description')||type==='recovery'||hashBody.length>0;
-  if(forward){
-    location.replace('https://getelevo.app/app/'+search+hash);
-    return;
-  }
-  var confirmed=type==='signup'||type==='email'||type==='email_change'||type==='invite'||type==='magiclink';
-  if(confirmed){
-    document.addEventListener('DOMContentLoaded',function(){
-      document.title='Elevo · Email confirmed';
-      document.getElementById('ready').hidden=true;
-      document.getElementById('ok').hidden=false;
-    });
-  }
-})();
-</script>
-</head><body>
-<header><a class="brand" href="https://getelevo.app">Elevo</a></header>
-<main><div class="card">
-<div id="ready"><h1>Elevo</h1>
-<p>Open the Elevo app and sign in with your email and password.</p>
-<p><a href="https://getelevo.app/app/">Open the app</a></p></div>
-<div id="ok" hidden><div class="check">&#10003;</div><h1>You're all set</h1>
-<p>Your email is confirmed. Open the Elevo app and sign in with your email and password.</p></div>
-<p>Questions? Email <a href="mailto:hello@getelevo.app">hello@getelevo.app</a></p>
-</div></main>
-<footer>&copy; Elevo</footer>
-</body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page not found · Elevo</title>
+  <meta name="theme-color" content="#1F3A5F">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="/elevo-mark.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F6F1E8;
+      --card: #FFFDF8;
+      --ink: #1F3A5F;
+      --muted: #7A5E28;
+      --navy: #1F3A5F;
+      --gold: #C9A227;
+      --dark-gold: #7A5E28;
+      --line: rgba(31, 58, 95, 0.14);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #1F3A5F;
+        --card: #16283F;
+        --ink: #F6F1E8;
+        --muted: #C9A227;
+        --line: rgba(201, 162, 39, 0.35);
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Inter, system-ui, sans-serif;
+      display: flex;
+      flex-direction: column;
+    }
+    a { color: var(--dark-gold); }
+    a:focus-visible, .cta:focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 3px;
+    }
+    header {
+      background: var(--navy);
+      color: #fff;
+      border-bottom: 4px solid var(--gold);
+    }
+    .bar {
+      width: min(40rem, 100%);
+      margin: 0 auto;
+      padding: 18px 20px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: #fff;
+      text-decoration: none;
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 1.5rem;
+      font-weight: 600;
+    }
+    .brand img { width: 40px; height: 40px; border-radius: 8px; }
+    main {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      padding: 32px 20px 40px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      width: min(40rem, 100%);
+      padding: 36px 28px;
+    }
+    h1 {
+      font-family: "Playfair Display", Georgia, serif;
+      font-weight: 600;
+      font-size: clamp(2rem, 5vw, 2.5rem);
+      margin: 0 0 12px;
+    }
+    p { color: var(--muted); line-height: 1.6; font-size: 1.05rem; }
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 12px 22px;
+      border-radius: 999px;
+      background: var(--navy);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      border: 2px solid var(--gold);
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      padding: 8px 20px 24px;
+    }
+  </style>
+  <script>
+    (function () {
+      var search = location.search || '';
+      var hash = location.hash || '';
+      var hashBody = hash.length > 1 ? hash.slice(1) : '';
+      var q = new URLSearchParams(search.charAt(0) === '?' ? search.slice(1) : search);
+      var h = new URLSearchParams(hashBody);
+      function get(name) { return q.has(name) ? q.get(name) : (h.has(name) ? h.get(name) : null); }
+      function has(name) { return q.has(name) || h.has(name); }
+      var type = get('type') || '';
+      var forward = has('code') || has('access_token') || has('error') || has('error_code') || has('error_description') || type === 'recovery' || hashBody.length > 0;
+      if (forward) {
+        location.replace('https://getelevo.app/app/' + search + hash);
+      }
+    })();
+  </script>
+</head>
+<body>
+  <header>
+    <div class="bar">
+      <a class="brand" href="https://getelevo.app/">
+        <img src="/elevo-mark.png" width="40" height="40" alt="">
+        Elevo
+      </a>
+    </div>
+  </header>
+  <main>
+    <div class="card">
+      <h1>Page not found</h1>
+      <p>That page is not on getelevo.app. Head back home, or open the app.</p>
+      <p><a class="cta" href="https://getelevo.app/">Back to Elevo</a></p>
+    </div>
+  </main>
+  <footer>&copy; 2026 Elevo Management LLC</footer>
+</body>
+</html>
